@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="LAUNDRÉ — discover thoughtful laundry care in your neighbourhood. Laundry day. Reimagined." />
+    <meta name="theme-color" content="#F4F0E8" />
+    <title>LAUNDRÉ — Laundry day. Reimagined.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="demo-ribbon">
+      <span class="demo-dot" aria-hidden="true"></span>
+      DEVELOPMENT PREVIEW <span class="ribbon-divider">/</span> Orders are saved on this device only. No live dispatch or payment.
+    </div>
+
+    <header class="site-header">
+      <a class="wordmark" href="#home" aria-label="LAUNDRÉ home">
+        <span class="brand-spark" aria-hidden="true">✳</span> LAUNDRÉ<span class="wordmark-period">.</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+        <span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#discover">Discover</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#for-partners">For partners</a>
+      </nav>
+      <div class="header-actions">
+        <button class="location-select" type="button" id="header-location" aria-label="Change delivery location">
+          <span class="location-pin" aria-hidden="true">⌖</span>
+          <span><small>YOUR NEIGHBOURHOOD</small><strong id="header-location-label">Railpar, Asansol</strong></span>
+          <span class="location-chevron" aria-hidden="true">⌄</span>
+        </button>
+        <button class="sign-in-button" type="button" data-open-roles>Sign in</button>
+        <a class="button button-primary header-book" href="#discover">Book a pickup <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A better kind of laundry day</p>
+          <h1>Laundry day.<br /><em>Reimagined.</em></h1>
+          <p class="hero-lede">Exceptional laundry care, collected from your doorstep and delivered back to you.</p>
+          <form class="hero-search" id="hero-search-form">
+            <label for="hero-location">Where should we look?</label>
+            <div class="hero-search-row">
+              <span class="search-icon" aria-hidden="true">⌖</span>
+              <input id="hero-location" name="location" value="Railpar, Asansol" autocomplete="address-level2" required />
+              <button class="button button-primary" type="submit">Find my fresh <span aria-hidden="true">↗</span></button>
+            </div>
+          </form>
+          <div class="hero-proof">
+            <span class="proof-star" aria-hidden="true">✳</span>
+            <span>Independent local care</span><i></i><span>Clear prices before you book</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-photo-main">
+            <img src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?auto=format&amp;fit=crop&amp;w=1400&amp;q=88" alt="A row of clean, modern washing machines in a laundry studio" fetchpriority="high" />
+            <span class="photo-credit">EDITORIAL IMAGE</span>
+          </div>
+          <div class="hero-photo-inset">
+            <img src="https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?auto=format&amp;fit=crop&amp;w=500&amp;q=85" alt="A quiet moment among freshly cleaned clothes" />
+          </div>
+          <div class="hero-stamp" aria-label="Collected with care">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="stamp-circle" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0" /></defs><text><textPath href="#stamp-circle">COLLECTED WITH CARE · RETURNED FRESH · </textPath></text></svg>
+            <span>✳</span>
+          </div>
+          <div class="hero-caption"><span>01</span> CARE, WITH A LITTLE MORE CONSIDERATION</div>
+        </div>
+        <div class="hero-vertical-note" aria-hidden="true">CLEAN CLOTHES. CLEAR CONSCIENCE.</div>
+      </section>
+
+      <section class="marketplace section-pad" id="discover">
+        <div class="section-topline">
+          <p class="eyebrow"><span class="eyebrow-line"></span> The neighbourhood edit</p>
+          <span class="section-index">01 — DISCOVER</span>
+        </div>
+        <div class="marketplace-heading" data-reveal>
+          <h2>Good care,<br /><em>close by.</em></h2>
+          <div class="marketplace-intro">
+            <p>Meet the local laundry people bringing a little more care to the everyday. Pick a service, compare the details, and make it yours.</p>
+            <div class="location-status" id="location-status" role="status" aria-live="polite">A considered edit of laundries near Railpar, Asansol.</div>
+          </div>
+        </div>
+        <div class="discovery-toolbar" data-reveal>
+          <div class="filter-list" id="category-filters" role="group" aria-label="Filter laundry partners">
+            <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">All care <span>08</span></button>
+            <button type="button" class="filter-chip" data-filter="wash-fold" aria-pressed="false">Wash &amp; fold</button>
+            <button type="button" class="filter-chip" data-filter="dry-cleaning" aria-pressed="false">Dry cleaning</button>
+            <button type="button" class="filter-chip" data-filter="ironing" aria-pressed="false">Ironing</button>
+            <button type="button" class="filter-chip" data-filter="premium" aria-pressed="false">Premium care</button>
+            <button type="button" class="filter-chip" data-filter="express" aria-pressed="false">Express</button>
+          </div>
+          <button class="text-button nearby-button" type="button" id="use-my-location"><span aria-hidden="true">⌖</span> Use my location</button>
+        </div>
+        <div class="shop-grid" id="shop-grid" aria-live="polite"></div>
+        <p class="marketplace-footnote"><span>LISTINGS · GOOGLE MAPS</span> Indicative prices and turnaround are development examples, not shop quotes. Ratings and contact details can change. Shop photos open the business gallery.<a id="google-maps-search" href="https://www.google.com/maps/search/laundry+near+Railpar,+Asansol,+West+Bengal" target="_blank" rel="noopener noreferrer">Open Google Maps search ↗</a></p>
+      </section>
+
+      <section class="process-section section-pad" id="how-it-works">
+        <div class="section-topline light-topline">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Better, by design</p>
+          <span class="section-index">02 — THE RITUAL</span>
+        </div>
+        <div class="process-layout">
+          <div class="process-title" data-reveal>
+            <h2>Fresh clothes.<br /><em>Four thoughtful steps.</em></h2>
+            <p>Simple for you. Considered at every handoff.</p>
+            <a class="text-button text-button-light" href="#discover">Find your local care <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="process-list" data-reveal>
+            <article class="process-step"><span>01</span><div><h3>Book a pickup.</h3><p>Choose your local laundry, select services and pick a time that suits.</p></div><b aria-hidden="true">↗</b></article>
+            <article class="process-step"><span>02</span><div><h3>We collect your clothes.</h3><p>A pickup partner comes to your door. No last-minute errands.</p></div><b aria-hidden="true">↗</b></article>
+            <article class="process-step"><span>03</span><div><h3>Your local pro gets to work.</h3><p>Thoughtful cleaning from an independent laundry partner nearby.</p></div><b aria-hidden="true">↗</b></article>
+            <article class="process-step"><span>04</span><div><h3>Fresh clothes, home again.</h3><p>Track every handoff and welcome your favourites back.</p></div><b aria-hidden="true">↗</b></article>
+          </div>
+        </div>
+        <div class="process-bottom"><span>THOUGHTFUL FROM PICKUP TO PRESS</span><span>RAILPAR, ASANSOL <i>✳</i></span></div>
+      </section>
+
+      <section class="campaign-section">
+        <div class="campaign-image">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&amp;fit=crop&amp;w=1800&amp;q=88" alt="A sunlit fashion editorial about getting dressed for the day" loading="lazy" />
+          <span class="photo-credit">EDITORIAL IMAGE</span>
+        </div>
+        <div class="campaign-copy" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-line"></span> Give your day back</p>
+          <h2>More living.<br /><em>Less laundry.</em></h2>
+          <p>More afternoons that turn into evenings. More favourite things, ready when you are. A little less of the everyday admin.</p>
+          <a class="button button-primary" href="#discover">Make room for more <span aria-hidden="true">↗</span></a>
+          <span class="campaign-mark" aria-hidden="true">L<span>✳</span></span>
+        </div>
+      </section>
+
+      <section class="trust-section section-pad">
+        <div class="section-topline">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A little more considered</p>
+          <span class="section-index">03 — THE DIFFERENCE</span>
+        </div>
+        <div class="trust-layout" data-reveal>
+          <h2>Local hands.<br /><em>Thoughtful care.</em></h2>
+          <div class="trust-points">
+            <article><span>01</span><h3>Independent partners</h3><p>Discover neighbourhood businesses, with ratings linked back to their public listings.</p></article>
+            <article><span>02</span><h3>Clear before you commit</h3><p>Review the order and indicative line-item pricing before creating a demo booking.</p></article>
+            <article><span>03</span><h3>Every handoff, visible</h3><p>Follow the order timeline from booking through the final delivery confirmation.</p></article>
+            <article><span>04</span><h3>Made for real routines</h3><p>Pick a collection window and keep your saved address close at hand.</p></article>
+          </div>
+        </div>
+        <div class="trust-bottom"><span>GOOD CARE SHOULDN'T BE HARD TO FIND.</span><span>GOOD WORK SHOULD BE EASY TO FOLLOW. <i>✳</i></span></div>
+      </section>
+
+      <section class="partner-section section-pad" id="for-partners">
+        <div class="partner-copy" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-line"></span> For the people behind the care</p>
+          <h2>Good work deserves<br /><em>a wider audience.</em></h2>
+          <p>A neighbourhood laundry? A great pickup partner? Explore a role preview and see how LAUNDRÉ could fit into the day-to-day.</p>
+        </div>
+        <div class="partner-actions">
+          <button class="partner-link" type="button" data-open-role="shop"><span>01</span><strong>I'm a laundry partner</strong><b aria-hidden="true">↗</b></button>
+          <button class="partner-link" type="button" data-open-role="picker"><span>02</span><strong>I'm a pickup partner</strong><b aria-hidden="true">↗</b></button>
+          <p>Role previews are local development demos. No applications or account data are submitted.</p>
+        </div>
+      </section>
+
+      <section class="studio-section section-pad" id="my-account">
+        <div class="section-topline">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Your LAUNDRÉ</p>
+          <span class="section-index">04 — ROLE PREVIEWS</span>
+        </div>
+        <div class="studio-heading" data-reveal>
+          <div><h2>A good view<br /><em>of what’s next.</em></h2><p>Choose a role to preview orders, updates and your account.</p></div>
+          <div class="role-switcher" role="group" aria-label="Choose a role">
+            <button type="button" data-role="customer" class="is-selected" aria-pressed="true">Customer</button>
+            <button type="button" data-role="picker" aria-pressed="false">Pickup partner</button>
+            <button type="button" data-role="shop" aria-pressed="false">Laundry partner</button>
+          </div>
+        </div>
+        <div class="studio-notice"><span class="demo-dot" aria-hidden="true"></span> LOCAL DEMO MODE <span>Data stays in this browser; no live dispatch, notifications or payment.</span></div>
+        <div id="dashboard-content" class="dashboard-content"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div class="footer-brand-block"><a class="wordmark footer-wordmark" href="#home"><span class="brand-spark" aria-hidden="true">✳</span> LAUNDRÉ<span class="wordmark-period">.</span></a><p>Laundry day.<br />Reimagined.</p></div>
+        <div class="footer-column"><span>EXPLORE</span><a href="#discover">Find a laundry</a><a href="#how-it-works">How it works</a><a href="#my-account">Track a demo order</a></div>
+        <div class="footer-column"><span>WORK WITH US</span><button type="button" data-open-role="shop">Laundry partners</button><button type="button" data-open-role="picker">Pickup partners</button></div>
+        <div class="footer-column"><span>THE DETAILS</span><a href="#for-partners">About LAUNDRÉ</a><a href="mailto:hello@laundre.example">Contact</a><a href="#demo-note">Terms &amp; privacy</a></div>
+      </div>
+      <div class="footer-bottom" id="demo-note"><span>© <span id="current-year"></span> LAUNDRÉ STUDIO</span><span>AN INTERACTIVE DEVELOPMENT PREVIEW — NOT A LIVE SERVICE</span><a href="#home">BACK TO TOP ↑</a></div>
+    </footer>
+
+    <dialog class="app-dialog shop-dialog" id="shop-dialog" aria-labelledby="shop-dialog-title">
+      <button class="dialog-close" type="button" data-close-dialog="shop-dialog" aria-label="Close shop details">×</button>
+      <div id="shop-detail-content"></div>
+    </dialog>
+
+    <dialog class="app-dialog booking-dialog" id="booking-dialog" aria-labelledby="booking-title">
+      <button class="dialog-close" type="button" data-close-dialog="booking-dialog" aria-label="Close booking">×</button>
+      <div class="booking-shell">
+        <div class="booking-topline"><span>LAUNDRÉ / BOOKING PREVIEW</span><span id="booking-step-label">01 / 03</span></div>
+        <h2 id="booking-title">Make it a little<br /><em>more convenient.</em></h2>
+        <p class="booking-shop-name" id="booking-shop-name"></p>
+        <form id="booking-form">
+          <section class="booking-step is-current" data-booking-step="1">
+            <p class="step-kicker">01 — YOUR CARE</p>
+            <h3>What needs a little care?</h3>
+            <p class="form-hint">Prices are illustrative demo rates; confirm actual services and pricing with the shop.</p>
+            <div class="service-picker" id="booking-services"></div>
+          </section>
+          <section class="booking-step" data-booking-step="2" hidden>
+            <p class="step-kicker">02 — THE PICKUP</p>
+            <h3>Where and when?</h3>
+            <div class="form-grid">
+              <label class="field-full">Pickup address<input name="address" id="booking-address" autocomplete="street-address" placeholder="House / street / neighbourhood" required minlength="8" /></label>
+              <label class="field-full">Use a saved address<select name="savedAddress" id="booking-saved-address"><option value="">Choose a saved address…</option></select></label>
+              <label>City<input name="city" id="booking-city" value="Asansol" required /></label>
+              <label>PIN code<input name="postcode" id="booking-postcode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="713301" required /></label>
+              <label>Pickup date<input name="pickupDate" id="pickup-date" type="date" required /></label>
+              <label>Pickup window<select name="pickupSlot" id="pickup-slot" required><option value="">Choose a time</option><option>9:00 AM – 11:00 AM</option><option>11:00 AM – 1:00 PM</option><option>2:00 PM – 4:00 PM</option><option>4:00 PM – 6:00 PM</option></select></label>
+              <label>Your name<input name="customerName" id="customer-name" autocomplete="name" required minlength="2" /></label>
+              <label>Mobile number<input name="phone" id="customer-phone" type="tel" inputmode="tel" autocomplete="tel" pattern="(?:\+|[0-9]|\(|\)|\s|-){10,18}" placeholder="+91 98765 43210" required /></label>
+              <label class="field-full">Payment preference<select name="paymentMethod" id="payment-method"><option value="unpaid-demo">Development demo — no payment</option><option value="pay-at-shop">Pay at shop — not collected here</option><option value="upi-preview">UPI preview — not processed</option></select></label>
+              <label class="field-full">Pickup notes <span class="optional-label">OPTIONAL</span><textarea name="notes" id="pickup-notes" rows="2" placeholder="Gate, landmark or care instructions"></textarea></label>
+            </div>
+          </section>
+          <section class="booking-step" data-booking-step="3" hidden>
+            <p class="step-kicker">03 — YOUR REVIEW</p>
+            <h3>Check the little details.</h3>
+            <div class="review-summary" id="booking-review"></div>
+            <p class="payment-demo-note"><span aria-hidden="true">✳</span> Development preview: no payment is taken and no pickup is dispatched. This order is saved in this browser for role-workflow testing.</p>
+          </section>
+          <div class="booking-footer">
+            <button class="button button-secondary" type="button" id="booking-back" hidden>← Back</button>
+            <span class="price-preview" id="booking-price-preview">Choose a service to begin</span>
+            <button class="button button-primary" type="button" id="booking-next">Continue <span aria-hidden="true">↗</span></button>
+            <button class="button button-primary" type="submit" id="booking-confirm" hidden>Create demo booking <span aria-hidden="true">↗</span></button>
+          </div>
+          <p class="form-error" id="booking-error" role="alert"></p>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog class="app-dialog role-dialog" id="role-dialog" aria-labelledby="role-dialog-title">
+      <button class="dialog-close" type="button" data-close-dialog="role-dialog" aria-label="Close role selector">×</button>
+      <div class="role-dialog-content">
+        <p class="eyebrow"><span class="eyebrow-line"></span> DEVELOPMENT ACCESS</p>
+        <h2 id="role-dialog-title">Choose your<br /><em>point of view.</em></h2>
+        <p>This preview has no authentication. Choose a local demo role to explore its workflow.</p>
+        <div class="role-choices">
+          <button type="button" data-role-choice="customer"><span>01</span><strong>Customer</strong><b aria-hidden="true">↗</b></button>
+          <button type="button" data-role-choice="picker"><span>02</span><strong>Pickup partner</strong><b aria-hidden="true">↗</b></button>
+          <button type="button" data-role-choice="shop"><span>03</span><strong>Laundry partner</strong><b aria-hidden="true">↗</b></button>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+  </body>
+</html>
